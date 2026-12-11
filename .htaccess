@@ -1,0 +1,20 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+AddType text/javascript .js
+AddType application/json .json
+AddType audio/mpeg .mp3
+RewriteEngine On
+RewriteRule ^\.well-known/(?:acme-challenge|pki-validation|cpanel-dcv)/ - [L]
+RewriteCond %{HTTP_HOST} !^shwr\.aizai\.io$ [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://shwr.aizai.io%{REQUEST_URI} [R=301,L,NE]
+Header always set X-Robots-Tag "noindex"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "no-referrer"
+Header always set X-Frame-Options "DENY"
+Header always set Cache-Control "no-cache"
+<FilesMatch "\.mp3$">
+  Header always set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
